@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Açaí Millenium">
+  <defs>
+    <path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="#5A2A91"/>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <text font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#fff" letter-spacing="1.5">
+    <textPath href="#ring" startOffset="0">MILLENIUM Açaí · MILLENIUM Açaí ·</textPath>
+  </text>
+  <circle cx="100" cy="100" r="58" fill="#fff"/>
+  <path d="M84 72 l0 -14 l7 6 l9 -10 l9 10 l7 -6 l0 14 z" fill="#5A2A91"/>
+  <path d="M66 136 V78 h15 l19 28 l19 -28 h15 v58 h-15 v-33 l-19 27 l-19 -27 v33 z" fill="#5A2A91"/>
+</svg>
