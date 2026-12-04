@@ -14,7 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204b">
+  <link rel="stylesheet" href="styles.css?v=20261204c">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -176,9 +184,12 @@
 
     <!-- TURBINADA -->
     <section class="turbo" id="turbinada" aria-labelledby="turbo-title">
+      <div class="turbo__sticky">
       <div class="wrap turbo__inner">
         <div class="turbo__photo">
+          <canvas id="turbo-canvas" aria-hidden="true"></canvas>
           <img src="img/turbinada.webp" alt="Garrafa turbinada de 300ml com camadas de açaí, leite condensado, paçoca e granola" width="450" height="600" loading="lazy">
+          <p class="turbo__hint" aria-hidden="true">Role para abrir a garrafa</p>
         </div>
         <div class="turbo__text">
           <h2 data-split class="h2 h2--light" id="turbo-title">A garrafa turbinada</h2>
@@ -197,6 +208,7 @@
             <button class="btn btn--yellow" type="button" data-add="turbinada">Colocar na sacola</button>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -290,7 +302,8 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script src="motion.js?v=20261204b" defer></script>
-  <script src="app.js?v=20261204b" defer></script>
+  <script src="motion.js?v=20261204c" defer></script>
+  <script src="app.js?v=20261204c" defer></script>
+  <script type="module" src="turbo3d.js?v=20261204c"></script>
 </body>
 </html>

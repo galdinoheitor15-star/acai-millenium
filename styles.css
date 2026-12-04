@@ -390,9 +390,10 @@ button { cursor: pointer; }
   padding: clamp(80px, 10vw, 130px) 0;
   border-radius: clamp(28px, 4vw, 48px);
   margin-inline: clamp(8px, 1.5vw, 20px);
-  overflow: hidden;
+  overflow: clip; /* clip (e não hidden) para o palco grudado funcionar */
 }
 .turbo__inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+#turbo-canvas, .turbo__hint { display: none; }
 .turbo__photo {
   position: relative; border-radius: 999px 999px 32px 32px; overflow: hidden;
   aspect-ratio: 3 / 4; max-width: 420px; justify-self: center; width: 100%;
@@ -727,6 +728,40 @@ button { cursor: pointer; }
 @media (max-width: 960px) {
   .fl--blur { display: none; }
   .hero__text { transform: none; opacity: 1; }
+}
+
+/* ============ Turbinada 3D (Three.js) ============ */
+.has-turbo3d .turbo__photo {
+  aspect-ratio: auto; height: min(80vh, 720px); max-width: none; width: 100%;
+  border-radius: 0; overflow: visible; box-shadow: none;
+}
+.has-turbo3d .turbo__photo::before {
+  content: ""; position: absolute; inset: 8% 6%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(123, 63, 196, .55), rgba(255, 195, 31, .1) 60%, transparent);
+  filter: blur(10px);
+}
+.has-turbo3d .turbo__photo img { display: none; }
+.has-turbo3d #turbo-canvas { display: block; position: absolute; top: 0; left: -22%; width: 144%; height: 100%; pointer-events: none; }
+.has-turbo3d .turbo__hint {
+  display: flex; align-items: center; gap: 8px;
+  position: absolute; left: 50%; bottom: 2%; translate: -50% 0; margin: 0;
+  font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.55); white-space: nowrap;
+  animation: hint 2.2s ease-in-out infinite;
+}
+.has-turbo3d .turbo__hint::before { content: ""; width: 14px; height: 22px; border: 2px solid currentColor; border-radius: 8px; }
+@keyframes hint { 50% { transform: translateY(5px); } }
+
+/* lista acende conforme as camadas se separam */
+.layers li { transition: opacity .45s ease, transform .5s var(--ease-out), box-shadow .45s ease; }
+.layers.is-in.is-exploding li { opacity: .35; transform: none; transition-delay: 0s; }
+.layers.is-in.is-exploding li.is-on { opacity: 1; transform: translateX(12px); box-shadow: -6px 0 0 var(--tampa); }
+
+@media (min-width: 961px) {
+  .has-turbo3d .turbo { height: 320vh; padding: 0; }
+  .has-turbo3d .turbo__sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+}
+@media (max-width: 960px) {
+  .has-turbo3d .turbo__photo { height: 440px; }
 }
 
 /* ---------- Movimento reduzido ---------- */
